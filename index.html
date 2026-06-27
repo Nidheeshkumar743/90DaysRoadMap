@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day Placement Prep | BITS ME CSE</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07101E;
+  --bg1: #0C1A2E;
+  --bg2: #101F36;
+  --border: rgba(79,142,247,0.1);
+  --border2: rgba(79,142,247,0.22);
+  --blue: #4F8EF7;
+  --green: #34D28A;
+  --amber: #F59E0B;
+  --purple: #A855F7;
+  --orange: #F97316;
+  --red: #EF4444;
+  --t1: #EEF2FF;
+  --t2: #94A3B8;
+  --t3: #475569;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;line-height:1.6;font-size:14px}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(7,16,30,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);height:58px;display:flex;align-items:center;padding:0 28px;gap:20px}
+.nav-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--blue);white-space:nowrap}
+.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto}
+.nav-links a{color:var(--t3);font-size:12px;font-weight:500;padding:5px 10px;border-radius:6px;white-space:nowrap;transition:all .18s}
+.nav-links a:hover{color:var(--blue);background:rgba(79,142,247,0.08)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);background:rgba(52,210,138,0.1);border:1px solid rgba(52,210,138,0.25);padding:4px 12px;border-radius:20px}
+
+/* LAYOUT */
+main{max-width:1180px;margin:0 auto;padding:80px 24px 60px}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:40px 0 48px}
+.hero-tag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;line-height:1.1;margin-bottom:14px}
+.hero h1 span{color:var(--blue)}
+.hero-sub{color:var(--t2);font-size:15px;max-width:480px;line-height:1.7}
+.hero-badges{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.hbadge{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--t2)}
+
+/* PROGRESS RING */
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:9}
+.ring-fill{fill:none;stroke:var(--green);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-label{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;fill:var(--t1)}
+.ring-sub{font-size:10px;fill:var(--t2)}
+.ring-caption{font-size:11px;color:var(--t3);text-align:center}
+
+/* PHASE STATS */
+.phase-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:52px}
+.pstat{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.pstat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.pstat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3)}
+.pstat-pct{font-family:'JetBrains Mono',monospace;font-size:12px}
+.pstat-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-bottom:4px}
+.pstat-days{font-size:12px;color:var(--t3)}
+.pstat-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:12px;overflow:hidden}
+.pstat-fill{height:100%;border-radius:2px;transition:width .5s ease}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:center;gap:14px;margin-bottom:22px;margin-top:52px}
+.sec-hdr h2{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.sec-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3)}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.skill-card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:22px;transition:all .2s;cursor:default}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.sc-title-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sc-icon{font-size:18px}
+.sc-name{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}
+.sc-badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:9px;font-weight:700;letter-spacing:.8px;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+.b-master{background:rgba(245,158,11,0.12);color:#F59E0B;border:1px solid rgba(245,158,11,0.28)}
+.b-learn{background:rgba(79,142,247,0.12);color:#4F8EF7;border:1px solid rgba(79,142,247,0.28)}
+.b-hands{background:rgba(249,115,22,0.12);color:#F97316;border:1px solid rgba(249,115,22,0.28)}
+.b-interview{background:rgba(168,85,247,0.12);color:#A855F7;border:1px solid rgba(168,85,247,0.28)}
+.b-type{font-size:9px;color:var(--t3);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:3px 8px;border-radius:4px}
+.sc-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.sc-bar-fill{height:100%;border-radius:2px}
+.sc-items{list-style:none;display:flex;flex-direction:column;gap:5px}
+.sc-items li{font-size:12px;color:var(--t2);display:flex;align-items:center;gap:7px}
+.sc-items li::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--t3);flex-shrink:0}
+
+/* PHASE SECTIONS */
+.phase-wrap{margin-bottom:8px}
+.phase-hdr{display:flex;align-items:center;gap:14px;background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:14px}
+.phase-num{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;flex-shrink:0}
+.pn1{background:rgba(79,142,247,0.15);color:var(--blue)}
+.pn2{background:rgba(168,85,247,0.15);color:var(--purple)}
+.pn3{background:rgba(52,210,138,0.15);color:var(--green)}
+.phase-info h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700}
+.phase-info p{font-size:12px;color:var(--t2);margin-top:2px}
+.phase-meta{margin-left:auto;text-align:right}
+.phase-days{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:500}
+.phase-days-sub{font-size:10px;color:var(--t3)}
+.weeks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.week-card{background:var(--bg1);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.week-hdr{display:flex;align-items:center;padding:14px 18px;cursor:pointer;gap:10px;transition:background .18s;user-select:none}
+.week-hdr:hover{background:rgba(255,255,255,0.025)}
+.week-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);width:44px;flex-shrink:0}
+.week-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;flex:1}
+.week-mini{display:flex;align-items:center;gap:8px}
+.week-pct-txt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3)}
+.week-chevron{color:var(--t3);font-size:12px;transition:transform .2s;flex-shrink:0}
+.week-chevron.open{transform:rotate(180deg)}
+.week-prog-bar{height:2px;background:rgba(255,255,255,0.05);overflow:hidden}
+.week-prog-fill{height:100%;background:var(--green);transition:width .3s ease}
+.week-body{border-top:1px solid var(--border);padding:14px 18px;display:none}
+.week-body.open{display:block}
+.task-list{display:flex;flex-direction:column;gap:9px}
+.task{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:4px 6px;border-radius:6px;transition:background .15s}
+.task:hover{background:rgba(255,255,255,0.03)}
+.task-box{width:17px;height:17px;border:1.5px solid var(--t3);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.task.done .task-box{background:var(--green);border-color:var(--green)}
+.task-tick{font-size:10px;font-weight:700;color:#000;display:none}
+.task.done .task-tick{display:block}
+.task-txt{font-size:12px;color:var(--t2);line-height:1.5}
+.task.done .task-txt{color:var(--t3);text-decoration:line-through}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.proj-card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden;transition:all .2s}
+.proj-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.proj-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.pa1{background:var(--blue)}
+.pa2{background:var(--purple)}
+.pa3{background:var(--green)}
+.proj-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:6px}
+.proj-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px}
+.proj-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:14px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.ptag{font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:var(--t2)}
+.proj-week{font-size:11px;color:var(--t3)}
+.proj-impact{margin-top:10px;font-size:11px;color:var(--t2);background:rgba(255,255,255,0.04);border-left:2px solid var(--blue);padding:6px 10px;border-radius:0 6px 6px 0;line-height:1.5}
+
+/* RESOURCES */
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.res-item{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;transition:all .2s;cursor:pointer}
+.res-item:hover{border-color:var(--border2);background:var(--bg2)}
+.res-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.res-info{flex:1;min-width:0}
+.res-name{font-size:13px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-desc{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-arrow{color:var(--t3);font-size:12px}
+
+/* TRACKER */
+.tracker-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.tstat{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.tstat-val{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700}
+.tstat-lbl{font-size:11px;color:var(--t3);margin-top:3px}
+
+/* NOTES */
+.notes-wrap{background:var(--bg1);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.notes-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border)}
+.notes-bar-title{font-size:12px;font-weight:600;color:var(--t2)}
+.notes-btns{display:flex;gap:8px}
+.nbtn{font-size:11px;font-weight:500;padding:5px 13px;border-radius:6px;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s}
+.nbtn-save{background:rgba(79,142,247,0.12);color:var(--blue);border:1px solid rgba(79,142,247,0.25)}
+.nbtn-save:hover{background:rgba(79,142,247,0.22)}
+.nbtn-clr{background:rgba(255,255,255,0.05);color:var(--t3);border:1px solid var(--border)}
+.nbtn-clr:hover{color:var(--red);border-color:rgba(239,68,68,0.3)}
+textarea.notes-ta{width:100%;min-height:180px;background:transparent;border:none;outline:none;padding:16px;color:var(--t1);font-family:'Inter',sans-serif;font-size:13px;line-height:1.7;resize:vertical}
+textarea.notes-ta::placeholder{color:var(--t3)}
+.notes-saved{padding:8px 16px;font-size:11px;color:var(--green);border-top:1px solid var(--border);display:none}
+
+/* DOWNLOAD */
+.dl-section{display:flex;gap:10px;margin-top:32px;margin-bottom:60px;flex-wrap:wrap}
+.dlbtn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s}
+.dlbtn-primary{background:var(--blue);color:#fff}
+.dlbtn-primary:hover{background:#6BA3F9;transform:translateY(-1px)}
+.dlbtn-sec{background:rgba(255,255,255,0.06);color:var(--t2);border:1px solid var(--border)}
+.dlbtn-sec:hover{background:rgba(255,255,255,0.1)}
+
+/* COMPANIES */
+.companies-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.co-card{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.co-type{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.co-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.co-why{font-size:11px;color:var(--t3);line-height:1.4}
+
+/* FOOTER */
+footer{text-align:center;padding:32px 0;color:var(--t3);font-size:11px;border-top:1px solid var(--border)}
+
+@media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,1fr)}.weeks-grid{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr}.res-grid{grid-template-columns:1fr}.tracker-stats{grid-template-columns:repeat(2,1fr)}.companies-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.ring-wrap{display:none}.hero h1{font-size:32px}.phase-stats{grid-template-columns:1fr}}
+@media(max-width:600px){.skills-grid{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">90-Day Prep</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#phase1">Phase 1</a>
+    <a href="#phase2">Phase 2</a>
+    <a href="#phase3">Phase 3</a>
+    <a href="#projects">Projects</a>
+    <a href="#resources">Resources</a>
+    <a href="#tracker">Tracker</a>
+    <a href="#notes">Notes</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-pct" id="navPct">0% done</span>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-tag">BITS ME CSE • Placement Roadmap</div>
+      <h1>90 Days to<br><span>Interview-Ready</span></h1>
+      <p class="hero-sub">Backend → Cloud → DevOps → Agentic AI. Not another DSA grind — a real engineer's skill stack for 2025–26 placements.</p>
+      <div class="hero-badges">
+        <span class="hbadge">☁️ AWS Cloud</span>
+        <span class="hbadge">🐋 Docker + K8s</span>
+        <span class="hbadge">🤖 Agentic AI</span>
+        <span class="hbadge">⚙️ CI/CD</span>
+        <span class="hbadge">🧩 DSA 150</span>
+      </div>
+    </div>
+    <div class="ring-wrap">
+      <svg class="ring-svg" width="140" height="140" viewBox="0 0 140 140">
+        <circle class="ring-bg" cx="70" cy="70" r="54"/>
+        <circle class="ring-fill" cx="70" cy="70" r="54" id="ringFill"
+          stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+        <text class="ring-label" x="70" y="70" text-anchor="middle" dominant-baseline="middle" transform="rotate(90,70,70)" id="ringPct">0%</text>
+        <text class="ring-sub" x="70" y="86" text-anchor="middle" transform="rotate(90,70,70)" fill="#475569">complete</text>
+      </svg>
+      <div class="ring-caption">Overall Progress</div>
+    </div>
+  </div>
+
+  <!-- PHASE STATS -->
+  <div class="phase-stats">
+    <div class="pstat">
+      <div class="pstat-top">
+        <div class="pstat-label">Phase 1</div>
+        <div class="pstat-pct" style="color:var(--blue)" id="p1pct">0%</div>
+      </div>
+      <div class="pstat-title">Backend + Cloud + Docker</div>
+      <div class="pstat-days">Days 1 – 30</div>
+      <div class="pstat-bar"><div class="pstat-fill" style="background:var(--blue)" id="p1bar"></div></div>
+    </div>
+    <div class="pstat">
+      <div class="pstat-top">
+        <div class="pstat-label">Phase 2</div>
+        <div class="pstat-pct" style="color:var(--purple)" id="p2pct">0%</div>
+      </div>
+      <div class="pstat-title">DevOps + System Design + K8s</div>
+      <div class="pstat-days">Days 31 – 60</div>
+      <div class="pstat-bar"><div class="pstat-fill" style="background:var(--purple)" id="p2bar"></div></div>
+    </div>
+    <div class="pstat">
+      <div class="pstat-top">
+        <div class="pstat-label">Phase 3</div>
+        <div class="pstat-pct" style="color:var(--green)" id="p3pct">0%</div>
+      </div>
+      <div class="pstat-title">Agentic AI + LLMs + Placements</div>
+      <div class="pstat-days">Days 61 – 90</div>
+      <div class="pstat-bar"><div class="pstat-fill" style="background:var(--green)" id="p3bar"></div></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="sec-hdr" id="skills">
+    <h2>Skills Dashboard</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">6 pillars</span>
+  </div>
+  <div class="skills-grid" id="skillsGrid"></div>
+
+  <!-- PHASE 1 -->
+  <div class="sec-hdr" id="phase1">
+    <h2>Phase 1</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">Weeks 1–4</span>
+  </div>
+  <div class="phase-wrap">
+    <div class="phase-hdr">
+      <div class="phase-num pn1">1</div>
+      <div class="phase-info">
+        <h3>Backend Engineering + AWS Cloud + Docker</h3>
+        <p>Build real APIs, containerize them, and deploy to AWS from scratch</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-days">Days 1–30</div>
+        <div class="phase-days-sub">4 weeks · 5 hrs/day</div>
+      </div>
+    </div>
+    <div class="weeks-grid" id="phase1Weeks"></div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="sec-hdr" id="phase2">
+    <h2>Phase 2</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">Weeks 5–8</span>
+  </div>
+  <div class="phase-wrap">
+    <div class="phase-hdr">
+      <div class="phase-num pn2">2</div>
+      <div class="phase-info">
+        <h3>Kubernetes + CI/CD + System Design</h3>
+        <p>Full DevOps pipeline, K8s deployment, HLD and LLD mastery</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-days">Days 31–60</div>
+        <div class="phase-days-sub">4 weeks · 5 hrs/day</div>
+      </div>
+    </div>
+    <div class="weeks-grid" id="phase2Weeks"></div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="sec-hdr" id="phase3">
+    <h2>Phase 3</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">Weeks 9–12</span>
+  </div>
+  <div class="phase-wrap">
+    <div class="phase-hdr">
+      <div class="phase-num pn3">3</div>
+      <div class="phase-info">
+        <h3>Agentic AI + LLM Engineering + Apply</h3>
+        <p>LangChain, RAG, LangGraph — the skill barely 5% of freshers know</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-days">Days 61–90</div>
+        <div class="phase-days-sub">4 weeks · 5 hrs/day</div>
+      </div>
+    </div>
+    <div class="weeks-grid" id="phase3Weeks"></div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="sec-hdr" id="projects">
+    <h2>Projects</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">3 projects to build</span>
+  </div>
+  <div class="proj-grid" id="projGrid"></div>
+
+  <!-- RESOURCES -->
+  <div class="sec-hdr" id="resources">
+    <h2>Resources</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">YouTube + Free</span>
+  </div>
+  <div class="res-grid" id="resGrid"></div>
+
+  <!-- COMPANIES -->
+  <div class="sec-hdr">
+    <h2>Target Companies</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">Start applying Day 70</span>
+  </div>
+  <div class="companies-grid" id="coGrid"></div>
+
+  <!-- TRACKER -->
+  <div class="sec-hdr" id="tracker">
+    <h2>Your Progress</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">Updated live</span>
+  </div>
+  <div class="tracker-stats">
+    <div class="tstat">
+      <div class="tstat-val" style="color:var(--green)" id="tDone">0</div>
+      <div class="tstat-lbl">Tasks Done</div>
+    </div>
+    <div class="tstat">
+      <div class="tstat-val" style="color:var(--t2)" id="tLeft">72</div>
+      <div class="tstat-lbl">Tasks Left</div>
+    </div>
+    <div class="tstat">
+      <div class="tstat-val" style="color:var(--blue)" id="tWeeks">0</div>
+      <div class="tstat-lbl">Weeks Complete</div>
+    </div>
+    <div class="tstat">
+      <div class="tstat-val" style="color:var(--amber)" id="tPct">0%</div>
+      <div class="tstat-lbl">Overall Done</div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="sec-hdr" id="notes">
+    <h2>Notes</h2>
+    <div class="sec-line"></div>
+    <span class="sec-count">Auto-saved</span>
+  </div>
+  <div class="notes-wrap">
+    <div class="notes-bar">
+      <span class="notes-bar-title">📝 Your notes — struggles, insights, things to revisit</span>
+      <div class="notes-btns">
+        <button class="nbtn nbtn-save" onclick="saveNotes()">Save</button>
+        <button class="nbtn nbtn-clr" onclick="clearNotes()">Clear</button>
+      </div>
+    </div>
+    <textarea class="notes-ta" id="notesTA" placeholder="Use this space freely — paste useful links, write what clicked, note what you want to revisit, anything..."></textarea>
+    <div class="notes-saved" id="notesSaved">✓ Saved to local storage</div>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="dl-section">
+    <button class="dlbtn dlbtn-primary" onclick="downloadProgress()">⬇ Download Progress Report</button>
+    <button class="dlbtn dlbtn-sec" onclick="downloadNotes()">⬇ Download Notes</button>
+    <button class="dlbtn dlbtn-sec" onclick="resetProgress()">↺ Reset All Progress</button>
+  </div>
+</main>
+
+<footer>
+  Built for your BITS ME CSE placement prep · Data saved locally in your browser · Start date: whenever you open this
+</footer>
+
+<script>
+const SKILLS = [
+  { num:1, icon:'🏅', name:'Backend Engineering', badge:'MASTER', bc:'b-master', type:'Coding', pcolor:'#F59E0B', pw:'82%', items:['Java + Spring Boot','REST APIs + JPA/Hibernate','SQL & Database Design','Authentication with JWT','Redis Caching','Git & GitHub','Microservices patterns','Kafka basics','Unit Testing (JUnit + Mockito)'] },
+  { num:2, icon:'🤖', name:'AI Engineering', badge:'LEARN WELL', bc:'b-learn', type:'Coding + Concepts', pcolor:'#4F8EF7', pw:'75%', items:['LLM APIs (OpenAI / Gemini)','Prompt Engineering','RAG pipelines','Vector Databases (Chroma, Pinecone)','Agentic AI','MCP (Model Context Protocol)','LangChain + LangGraph'] },
+  { num:3, icon:'🏗️', name:'System Design', badge:'LEARN WELL', bc:'b-learn', type:'Conceptual', pcolor:'#4F8EF7', pw:'70%', items:['Caching strategies','Load Balancers + CDN','Horizontal & vertical scaling','Message Queues (Kafka)','CAP Theorem','API Design patterns','Consistent Hashing','Rate Limiting'] },
+  { num:4, icon:'☁️', name:'Cloud Computing', badge:'HANDS-ON', bc:'b-hands', type:'Coding + Concepts', pcolor:'#F97316', pw:'60%', items:['EC2 + Auto Scaling','S3 + presigned URLs','RDS (managed DB)','IAM users, roles, policies','Lambda (Serverless)','CloudWatch logs + alerts','API Gateway','Deploy production apps'] },
+  { num:5, icon:'⚙️', name:'DevOps', badge:'HANDS-ON', bc:'b-hands', type:'Coding + Concepts', pcolor:'#F97316', pw:'55%', items:['Docker + Dockerfile','Docker Compose','GitHub Actions CI/CD','Kubernetes (Pods, Deployments)','Terraform (IaC)','Helm basics','Prometheus + Grafana','Linux + Bash basics'] },
+  { num:6, icon:'🧠', name:'DSA', badge:'INTERVIEW LEVEL', bc:'b-interview', type:'Coding', pcolor:'#A855F7', pw:'40%', items:['Pattern-based approach','~150 quality problems','Striver Top 79 sheet','One contest per weekend','Mock interviews on Pramp'] }
+];
+
+const WEEKS = [
+  { id:1, phase:1, title:'Spring Boot + REST APIs', tasks:[
+    'Set up Spring Boot project with Maven + connect to MySQL',
+    'Build full CRUD REST APIs (GET, POST, PUT, DELETE)',
+    'Implement JPA + Hibernate ORM relationships',
+    'Add exception handling, validation, and DTO pattern',
+    'Integrate JWT authentication for login/signup',
+    'Test all endpoints with Postman — solve 15 DSA problems (Arrays + Strings)'
+  ]},
+  { id:2, phase:1, title:'Docker Fundamentals', tasks:[
+    'Understand containers vs VMs — why Docker exists',
+    'Write a Dockerfile for your Spring Boot app',
+    'Use Docker Compose to run app + MySQL + Redis together',
+    'Push image to Docker Hub — learn basic Docker networking',
+    'Add Redis caching to your Spring Boot app',
+    'Solve 15 DSA problems — Linked Lists + Stacks + Queues'
+  ]},
+  { id:3, phase:1, title:'AWS Core Services', tasks:[
+    'Launch EC2 instance, SSH in, install Java, deploy your app',
+    'Set up S3 bucket with access policies + presigned URL uploads',
+    'Configure RDS — managed MySQL on cloud, connect to your app',
+    'Set up IAM: create users, roles, attach least-privilege policies',
+    'Configure Route 53 to point a domain to your EC2 (optional)',
+    'Solve 15 DSA problems — Trees + BST (traversals, LCA, validate)'
+  ]},
+  { id:4, phase:1, title:'AWS Advanced + Project 1', tasks:[
+    'Set up Elastic Load Balancer + Auto Scaling Group',
+    'Build a Lambda function triggered by S3 upload or API Gateway',
+    'Configure CloudWatch alarms for CPU + error rate metrics',
+    'Complete Project 1: Spring Boot API on EC2 + RDS + S3 with full CRUD + auth',
+    'Write a proper README with architecture diagram on GitHub',
+    'Solve 15 DSA problems — Graphs: BFS, DFS, cycle detection'
+  ]},
+  { id:5, phase:2, title:'Kubernetes Fundamentals', tasks:[
+    'Understand K8s concepts: Pods, Deployments, Services, Ingress',
+    'Install Minikube locally and run your first K8s cluster',
+    'Deploy your Dockerized Spring Boot app to K8s',
+    'Configure ConfigMaps for env vars and Secrets for passwords',
+    'Set up Ingress controller + install a Helm chart',
+    'Solve 15 DSA problems — DP Part 1: 1D DP, grid paths, knapsack'
+  ]},
+  { id:6, phase:2, title:'CI/CD + GitHub Actions + Terraform', tasks:[
+    'Write GitHub Actions workflow: build + run tests on every push',
+    'Extend pipeline: build Docker image → push to DockerHub automatically',
+    'Add auto-deploy step: pull new image on EC2 after successful build',
+    'Write Terraform code to provision EC2 + S3 + RDS as infrastructure',
+    'Learn GitOps concept — what ArgoCD does and why it matters',
+    'Solve 15 DSA problems — DP Part 2: LCS, LIS, edit distance'
+  ]},
+  { id:7, phase:2, title:'System Design HLD', tasks:[
+    'Study caching deeply: Redis, CDN, cache-aside, write-through strategies',
+    'Learn Load Balancers, Kafka producer/consumer, consistent hashing',
+    'Understand CAP theorem, eventual consistency, database sharding',
+    'Design URL Shortener end-to-end with deep dive on components',
+    'Design Twitter Feed + Notification System + Rate Limiter',
+    'Solve 10 DSA problems — Greedy + Bit Manipulation'
+  ]},
+  { id:8, phase:2, title:'System Design LLD + Project 2', tasks:[
+    'Study SOLID principles — write code examples for each one',
+    'Learn 4 design patterns with Java implementations: Singleton, Factory, Strategy, Observer',
+    'Complete LLD design: Parking Lot (full class diagram + code)',
+    'Complete LLD design: Ride Sharing or Food Delivery backend',
+    'Build Project 2: Microservices app with Docker Compose + GitHub Actions CI/CD',
+    'Revise Striver Top 79 — mark all solved, re-do unsolved ones'
+  ]},
+  { id:9, phase:3, title:'LLM Engineering Foundations', tasks:[
+    'Understand how LLMs work: transformers, tokens, context windows',
+    'Call OpenAI + Gemini APIs from Python with different prompt styles',
+    'Master Prompt Engineering: system prompts, few-shot, Chain-of-Thought',
+    'Learn LangChain: chains, prompt templates, output parsers',
+    'Build a chatbot with conversation memory using LangChain + Python',
+    'Revise top 50 DSA problems from your history — identify weak spots'
+  ]},
+  { id:10, phase:3, title:'RAG — Retrieval Augmented Generation', tasks:[
+    'Understand embeddings and semantic search — why vectors work',
+    'Set up ChromaDB locally — store and query embeddings',
+    'Build full RAG pipeline: PDF → chunks → embed → store → retrieve → answer',
+    'Tune chunking strategy and retrieval accuracy',
+    'Build Document Q&A: upload any PDF, ask questions, get sourced answers',
+    'Practice 10 SQL problems on LeetCode — window functions + CTEs'
+  ]},
+  { id:11, phase:3, title:'Agentic AI + LangGraph', tasks:[
+    'Understand AI Agents: LLM + tools + memory + planning loop',
+    'Implement tool calling — give LLM web search + code execution tools',
+    'Learn LangGraph: build stateful multi-step workflows with cycles',
+    'Build Project 3: AI Research Agent (topic → search → read → summarize → report)',
+    'Deploy Project 3 on AWS EC2 or Lambda with a simple frontend',
+    'Do 2 full mock interview sessions on Pramp.com'
+  ]},
+  { id:12, phase:3, title:'Polish + Deploy + Apply', tasks:[
+    'Add proper README + demo video/GIF to all 3 GitHub projects',
+    'Update LinkedIn: skills, all 3 projects, BITS ME CSE, keywords',
+    'Revise all system design topics out loud — record yourself explaining',
+    'Apply to 20+ companies on Wellfound (AngelList) + LinkedIn Easy Apply',
+    'Message 10 BITS alumni at target companies on LinkedIn',
+    'Attempt AWS Cloud Practitioner certification exam'
+  ]}
+];
+
+const PROJECTS = [
+  { num:'01', name:'REST API on Cloud', desc:'Full-featured Spring Boot backend deployed on AWS. Includes JWT auth, file uploads to S3, and managed MySQL on RDS.', tags:['Spring Boot','MySQL','AWS EC2','RDS','S3','JWT Auth'], impact:'Shows backend + cloud deployment — most product companies expect this at minimum', acc:'pa1', week:'Complete by end of Week 4' },
+  { num:'02', name:'Microservices + DevOps Pipeline', desc:'Split your monolith into 2–3 services. Containerize each with Docker, orchestrate with Compose, and ship via full CI/CD.', tags:['Docker','Docker Compose','K8s','GitHub Actions','Terraform','Spring Boot'], impact:'Shows full DevOps mindset — rare among freshers, major differentiator in interviews', acc:'pa2', week:'Complete by end of Week 8' },
+  { num:'03', name:'AI Research Agent', desc:'Autonomous agent: give it a topic, it searches the web, reads pages, extracts key info, and writes a structured research report.', tags:['Python','LangGraph','RAG','ChromaDB','OpenAI API','AWS Lambda'], impact:'This project alone will get you calls from AI startups — barely anyone your level has built this', acc:'pa3', week:'Complete by end of Week 11' }
+];
+
+const RESOURCES = [
+  { name:'Striver A2Z DSA Sheet', desc:'450-problem DSA roadmap — follow this, not random LC', url:'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/', icon:'🧩', bg:'rgba(79,142,247,0.12)' },
+  { name:'Amigoscode — Spring Boot', desc:'Best Spring Boot + REST API course, clear and practical', url:'https://www.youtube.com/@amigoscode', icon:'🍃', bg:'rgba(52,210,138,0.12)' },
+  { name:'TechWorld with Nana — Docker', desc:'Docker full course, explains concepts from first principles', url:'https://www.youtube.com/@TechWorldwithNana', icon:'🐋', bg:'rgba(79,142,247,0.12)' },
+  { name:'TechWorld with Nana — K8s', desc:'Kubernetes complete course for beginners, highly practical', url:'https://www.youtube.com/@TechWorldwithNana', icon:'☸️', bg:'rgba(168,85,247,0.12)' },
+  { name:'AWS Skill Builder (Free)', desc:'Official AWS training + free practice exams for Cloud Practitioner', url:'https://explore.skillbuilder.aws/', icon:'☁️', bg:'rgba(249,115,22,0.12)' },
+  { name:'ByteByteGo — System Design', desc:'Best HLD channel, clear diagrams, covers all popular designs', url:'https://www.youtube.com/@ByteByteGo', icon:'🏗️', bg:'rgba(52,210,138,0.12)' },
+  { name:'Concept & Coding — LLD', desc:'Shrayansh Jain — best LLD channel, SOLID + design patterns', url:'https://www.youtube.com/@ConceptandCoding', icon:'🧱', bg:'rgba(79,142,247,0.12)' },
+  { name:'Sam Witteveen — LangChain', desc:'Best LangChain tutorials on YouTube, covers chains to agents', url:'https://www.youtube.com/@samwitteveenai', icon:'🤖', bg:'rgba(168,85,247,0.12)' },
+  { name:'AI Jason — Agents + LangGraph', desc:'Agentic AI, LangGraph, MCP — the most current agent content', url:'https://www.youtube.com/@AIJasonZ', icon:'⚡', bg:'rgba(52,210,138,0.12)' },
+  { name:'James Briggs — RAG + Vectors', desc:'Best RAG + vector DB tutorials, very hands-on', url:'https://www.youtube.com/@jamesbriggs', icon:'📚', bg:'rgba(249,115,22,0.12)' },
+  { name:'Gaurav Sen — System Design', desc:'HLD concepts with distributed systems depth', url:'https://www.youtube.com/@gkcs', icon:'🌐', bg:'rgba(168,85,247,0.12)' },
+  { name:'Ankit Bansal — Advanced SQL', desc:'Complex SQL queries and interview-specific SQL prep', url:'https://www.youtube.com/@ankitbansal6', icon:'🗄️', bg:'rgba(79,142,247,0.12)' }
+];
+
+const COMPANIES = [
+  { type:'AI Startups', name:'YC + Indian AI Startups', why:'Project 3 (AI Agent) sets you apart from 99% of applicants' },
+  { type:'Cloud / DevOps', name:'Thoughtworks, Deloitte Cloud', why:'AWS + K8s + Terraform is exactly their hiring criteria' },
+  { type:'Product Companies', name:'Unicorns + Mid-size Product', why:'Backend + system design + cloud covers their full stack' },
+  { type:'Service Companies', name:'TCS Digital, Infosys SP', why:'Easy clear — your skillset massively overqualifies' }
+];
+
+// Storage
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem('prep_progress') || '{}'); } catch { return {}; }
+}
+function saveProgress(p) {
+  try { localStorage.setItem('prep_progress', JSON.stringify(p)); } catch {}
+}
+function getNotes() {
+  try { return localStorage.getItem('prep_notes') || ''; } catch { return ''; }
+}
+
+// Render skills
+function renderSkills() {
+  const g = document.getElementById('skillsGrid');
+  g.innerHTML = SKILLS.map(s => `
+    <div class="skill-card">
+      <div class="sc-top">
+        <div>
+          <div class="sc-title-row"><span class="sc-icon">${s.icon}</span><span class="sc-name">${s.name}</span></div>
+          <div class="sc-badges"><span class="badge ${s.bc}">${s.badge}</span><span class="b-type">${s.type}</span></div>
+        </div>
+      </div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="background:${s.pcolor};width:${s.pw}"></div></div>
+      <ul class="sc-items">${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
+
+// Render week card
+function renderWeek(w) {
+  const prog = getProgress();
+  const done = w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length;
+  const pct = Math.round((done/w.tasks.length)*100);
+  const id = `wc${w.id}`;
+  return `
+    <div class="week-card" id="${id}">
+      <div class="week-hdr" onclick="toggleWeek(${w.id})">
+        <span class="week-num">WK ${String(w.id).padStart(2,'0')}</span>
+        <span class="week-title">${w.title}</span>
+        <div class="week-mini">
+          <span class="week-pct-txt" id="wpct${w.id}">${pct}%</span>
+          <span class="week-chevron" id="wchev${w.id}">▼</span>
+        </div>
+      </div>
+      <div class="week-prog-bar"><div class="week-prog-fill" id="wpbar${w.id}" style="width:${pct}%"></div></div>
+      <div class="week-body" id="wbody${w.id}">
+        <div class="task-list">
+          ${w.tasks.map((t,i)=>`
+            <div class="task ${prog[`w${w.id}-t${i}`]?'done':''}" onclick="toggleTask(${w.id},${i})" id="task-${w.id}-${i}">
+              <div class="task-box"><span class="task-tick">✓</span></div>
+              <span class="task-txt">${t}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPhaseWeeks(phase, containerId) {
+  const weeks = WEEKS.filter(w=>w.phase===phase);
+  document.getElementById(containerId).innerHTML = weeks.map(renderWeek).join('');
+}
+
+function toggleWeek(id) {
+  const body = document.getElementById(`wbody${id}`);
+  const chev = document.getElementById(`wchev${id}`);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+function toggleTask(weekId, taskIdx) {
+  const prog = getProgress();
+  const key = `w${weekId}-t${taskIdx}`;
+  prog[key] = !prog[key];
+  saveProgress(prog);
+
+  const el = document.getElementById(`task-${weekId}-${taskIdx}`);
+  el.classList.toggle('done', prog[key]);
+
+  updateWeekProgress(weekId);
+  updateAllProgress();
+}
+
+function updateWeekProgress(weekId) {
+  const prog = getProgress();
+  const week = WEEKS.find(w=>w.id===weekId);
+  const done = week.tasks.filter((_,i)=>prog[`w${weekId}-t${i}`]).length;
+  const pct = Math.round((done/week.tasks.length)*100);
+  const el = document.getElementById(`wpct${weekId}`);
+  const bar = document.getElementById(`wpbar${weekId}`);
+  if(el) el.textContent = pct+'%';
+  if(bar) bar.style.width = pct+'%';
+}
+
+function updateAllProgress() {
+  const prog = getProgress();
+  const total = WEEKS.reduce((a,w)=>a+w.tasks.length,0);
+  const done = WEEKS.reduce((a,w)=>a+w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length,0);
+  const pct = Math.round((done/total)*100);
+
+  // Ring
+  const circ = 339.3;
+  const offset = circ * (1 - pct/100);
+  document.getElementById('ringFill').style.strokeDashoffset = offset;
+  document.getElementById('ringPct').textContent = pct+'%';
+  document.getElementById('navPct').textContent = pct+'% done';
+
+  // Phase bars
+  [1,2,3].forEach(ph=>{
+    const pWeeks = WEEKS.filter(w=>w.phase===ph);
+    const pTotal = pWeeks.reduce((a,w)=>a+w.tasks.length,0);
+    const pDone = pWeeks.reduce((a,w)=>a+w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length,0);
+    const pp = Math.round((pDone/pTotal)*100);
+    document.getElementById(`p${ph}pct`).textContent = pp+'%';
+    document.getElementById(`p${ph}bar`).style.width = pp+'%';
+  });
+
+  // Tracker stats
+  const weeksComplete = WEEKS.filter(w=>{
+    const wd = w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length;
+    return wd===w.tasks.length;
+  }).length;
+
+  document.getElementById('tDone').textContent = done;
+  document.getElementById('tLeft').textContent = total-done;
+  document.getElementById('tWeeks').textContent = weeksComplete;
+  document.getElementById('tPct').textContent = pct+'%';
+}
+
+// Projects
+function renderProjects() {
+  document.getElementById('projGrid').innerHTML = PROJECTS.map(p=>`
+    <div class="proj-card">
+      <div class="proj-accent ${p.acc}"></div>
+      <div class="proj-num">Project ${p.num}</div>
+      <div class="proj-name">${p.name}</div>
+      <div class="proj-desc">${p.desc}</div>
+      <div class="proj-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+      <div class="proj-week">📅 ${p.week}</div>
+      <div class="proj-impact">${p.impact}</div>
+    </div>
+  `).join('');
+}
+
+// Resources
+function renderResources() {
+  document.getElementById('resGrid').innerHTML = RESOURCES.map(r=>`
+    <div class="res-item" onclick="window.open('${r.url}','_blank')">
+      <div class="res-icon" style="background:${r.bg}">${r.icon}</div>
+      <div class="res-info">
+        <div class="res-name">${r.name}</div>
+        <div class="res-desc">${r.desc}</div>
+      </div>
+      <span class="res-arrow">↗</span>
+    </div>
+  `).join('');
+}
+
+// Companies
+function renderCompanies() {
+  document.getElementById('coGrid').innerHTML = COMPANIES.map(c=>`
+    <div class="co-card">
+      <div class="co-type">${c.type}</div>
+      <div class="co-name">${c.name}</div>
+      <div class="co-why">${c.why}</div>
+    </div>
+  `).join('');
+}
+
+// Notes
+function saveNotes() {
+  const txt = document.getElementById('notesTA').value;
+  try { localStorage.setItem('prep_notes', txt); } catch {}
+  const ind = document.getElementById('notesSaved');
+  ind.style.display = 'block';
+  setTimeout(()=>ind.style.display='none', 2000);
+}
+
+function clearNotes() {
+  if(confirm('Clear all notes? This cannot be undone.')) {
+    document.getElementById('notesTA').value = '';
+    try { localStorage.removeItem('prep_notes'); } catch {}
+  }
+}
+
+function resetProgress() {
+  if(confirm('Reset all task progress? This cannot be undone.')) {
+    try { localStorage.removeItem('prep_progress'); } catch {}
+    location.reload();
+  }
+}
+
+// Download
+function downloadProgress() {
+  const prog = getProgress();
+  const date = new Date().toLocaleDateString();
+  const total = WEEKS.reduce((a,w)=>a+w.tasks.length,0);
+  const done = WEEKS.reduce((a,w)=>a+w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length,0);
+  const pct = Math.round((done/total)*100);
+
+  let txt = `90-DAY PLACEMENT PREP — PROGRESS REPORT\n`;
+  txt += `Generated: ${date}\n`;
+  txt += `Overall Progress: ${done}/${total} tasks (${pct}%)\n\n`;
+  txt += `${'='.repeat(50)}\n\n`;
+
+  [1,2,3].forEach(ph=>{
+    const pLabel = ['Backend + Cloud + Docker','DevOps + System Design + K8s','Agentic AI + LLMs + Apply'][ph-1];
+    const pWeeks = WEEKS.filter(w=>w.phase===ph);
+    const pTotal = pWeeks.reduce((a,w)=>a+w.tasks.length,0);
+    const pDone = pWeeks.reduce((a,w)=>a+w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length,0);
+    txt += `PHASE ${ph}: ${pLabel}\n`;
+    txt += `Progress: ${pDone}/${pTotal} tasks\n\n`;
+    pWeeks.forEach(w=>{
+      const wDone = w.tasks.filter((_,i)=>prog[`w${w.id}-t${i}`]).length;
+      txt += `  Week ${w.id}: ${w.title} (${wDone}/${w.tasks.length})\n`;
+      w.tasks.forEach((t,i)=>{
+        const status = prog[`w${w.id}-t${i}`] ? '✓' : '○';
+        txt += `    ${status} ${t}\n`;
+      });
+      txt += '\n';
+    });
+    txt += `${'-'.repeat(50)}\n\n`;
+  });
+
+  const notes = document.getElementById('notesTA').value;
+  if(notes.trim()) {
+    txt += `NOTES:\n${notes}\n`;
+  }
+
+  const blob = new Blob([txt], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `placement-prep-progress-${date.replace(/\//g,'-')}.txt`;
+  a.click();
+}
+
+function downloadNotes() {
+  const notes = document.getElementById('notesTA').value;
+  if(!notes.trim()) { alert('No notes to download yet.'); return; }
+  const blob = new Blob([notes], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'placement-prep-notes.txt';
+  a.click();
+}
+
+// Init
+function init() {
+  renderSkills();
+  renderPhaseWeeks(1,'phase1Weeks');
+  renderPhaseWeeks(2,'phase2Weeks');
+  renderPhaseWeeks(3,'phase3Weeks');
+  renderProjects();
+  renderResources();
+  renderCompanies();
+
+  // Load notes
+  document.getElementById('notesTA').value = getNotes();
+
+  // Auto-save notes on input
+  document.getElementById('notesTA').addEventListener('input', ()=>{
+    clearTimeout(window._noteTimer);
+    window._noteTimer = setTimeout(saveNotes, 1500);
+  });
+
+  // Update all progress state from saved data
+  const prog = getProgress();
+  WEEKS.forEach(w=>{
+    w.tasks.forEach((_,i)=>{
+      if(prog[`w${w.id}-t${i}`]) {
+        const el = document.getElementById(`task-${w.id}-${i}`);
+        if(el) el.classList.add('done');
+      }
+    });
+    updateWeekProgress(w.id);
+  });
+
+  updateAllProgress();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
